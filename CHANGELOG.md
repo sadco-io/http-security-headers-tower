@@ -7,6 +7,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.2] - 2026-12-11
+
+No source or API changes. The crate's `Cargo.toml` dependency requirements are
+unchanged; this release refreshes the committed `Cargo.lock`.
+
+### Security
+- **`serde_json` `1.0.154` → `1.0.157`** in `Cargo.lock`, clearing
+  **RUSTSEC-2026-0649** (a `RawValue` deserialized from a `Map` skips JSON
+  validation, `#25`), **RUSTSEC-2026-0650** (stack overflow when parsing a
+  `Value` from untrusted input, `#24`), and **RUSTSEC-2026-0659** (undefined
+  behavior in the error message for a `bool` map key that starts with a non-ASCII
+  character). `serde_json` enters only transitively: through `actix-web` under
+  the `actix` feature, and through `axum` in `[dev-dependencies]`. This crate
+  never parses JSON. Downstream applications that parse untrusted JSON should
+  update `serde_json` in their own lockfiles (`cargo update -p serde_json`).
+
+### Dependencies
+Updated locked dependency versions (`Cargo.lock` only), including Dependabot PRs
+`#23` and `#26`:
+- `actix-web` `4.20.0` → `4.22.0`, with `actix-http` `3.22.0` → `3.22.5`,
+  `actix-router` `0.5.5` → `0.5.7` and `actix-rt` `2.15.0` → `2.16.0`.
+  `actix-http` now also depends on the `hashify` proc-macro (`0.3.2`).
+- `http` `1.5.0` → `1.6.0`
+- `getrandom` `0.4.3` → `0.4.4` (with `r-efi` `6.0.0` → `7.2.0`)
+- `pin-project-lite` `0.2.18` → `0.2.19`. 0.2.18 was yanked.
+- `serde`, `serde_core` and `serde_derive` `1.0.229` → `1.0.230`. 1.0.229 was
+  yanked.
+- `tracing-core` `0.1.36` → `0.1.37` and `tracing-attributes` `0.1.31` → `0.1.32`
+- dev-dependencies: `hyper` `1.12.0` → `1.13.1`, `hyper-util` `0.1.21` →
+  `0.1.22`, `h2` `0.4.20` → `0.4.21`
+- Patch releases of `bytestring`, `hashbrown`, `impl-more`, `memchr`, `mio`,
+  `signal-hook-registry`, `smallvec`, `socket2`, `sync_wrapper` and
+  `unicode-segmentation`
+
 ## [0.6.1] - 2026-11-29
 
 No source or API changes. The crate's `Cargo.toml` dependency requirements are
@@ -250,7 +284,9 @@ Updated locked dependency versions from Dependabot PR `#21` (`Cargo.lock` only):
 - Documentation and examples
 - Feature flags for optional dependencies
 
-[Unreleased]: https://github.com/sadco-io/http-security-headers-tower/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/sadco-io/http-security-headers-tower/compare/v0.6.2...HEAD
+[0.6.2]: https://github.com/sadco-io/http-security-headers-tower/compare/v0.6.1...v0.6.2
+[0.6.1]: https://github.com/sadco-io/http-security-headers-tower/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/sadco-io/http-security-headers-tower/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/sadco-io/http-security-headers-tower/compare/v0.4.0...v0.5.0
 [0.4.0]: https://github.com/sadco-io/http-security-headers-tower/compare/v0.3.0...v0.4.0

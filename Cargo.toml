@@ -1,6 +1,6 @@
 [package]
 name = "http-security-headers"
-version = "0.6.1"
+version = "0.6.2"
 edition = "2021"
 # 1.85 is the floor for the default build and for `middleware`, `nonce` and
 # `observability`. The `actix` feature additionally requires 1.89 -- actix-web,
